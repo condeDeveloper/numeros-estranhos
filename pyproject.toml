@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "numeros-estranhos"
+version = "1.0.0"
+description = "Numeros estranhos ate 2 milhoes: abundantes que nao sao soma de divisores proprios, todos pares, nenhum multiplo de 3, e so 1,3% dos abundantes pedindo a soma de subconjuntos"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "condeDeveloper" }]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Scientific/Engineering :: Mathematics",
+]
+
+[project.scripts]
+estranhos = "estranhos.__main__:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+include = ["estranhos*"]
+
+[tool.pytest.ini_options]
+testpaths = ["testes"]
+addopts = "-q -m 'not pesado'"
+markers = ["pesado: casos grandes, rodados uma vez no job das tabelas"]
